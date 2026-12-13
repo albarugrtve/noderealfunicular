@@ -17,15 +17,35 @@ void sum_squares() {
     (void)acc;
 }
 
+void binomial_small() {
+    int n = 6, k = 2;
+    int result = 1;
+    for (int i = 1; i <= k; ++i) result = result * (n - k + i) / i;
+    (void)result;
+}
+
+void least_multiple() {
+    int a = 6, b = 8;
+    int x = a, y = b;
+    while (y != 0) {
+        int t = x % y;
+        x = y;
+        y = t;
+    }
+    int lcm = a / x * b;
+    (void)lcm;
+}
+
 extern "C" int verdant_maple();
-extern "C" void frost_compass();
-extern "C" void misty_vale();
+extern "C" void vivid_canyon();
+extern "C" void golden_canyon();
 
 int main() {
     fibonacci_step();
     sum_squares();
-    frost_compass();
-    misty_vale();
-    return verdant_maple();
+    binomial_small();
+    least_multiple();
+    vivid_canyon();
+    golden_canyon();
     return verdant_maple();
 }
