@@ -121,6 +121,29 @@ void simulate_circuit_breaker() {
     (void)result;
 }
 
+void compute_l2_norm() {
+    double vec[4] = {3.0, -4.0, 12.0, 5.0};
+    double sum_sq = 0.0;
+    for (double v : vec) sum_sq += v * v;
+    double norm = sum_sq;
+    for (int i = 0; i < 40; ++i) norm = 0.5 * (norm + sum_sq / norm);
+    (void)norm;
+}
+
+void find_josephus_survivor() {
+    int people = 17;
+    int step = 3;
+    std::vector<int> circle;
+    for (int i = 0; i < people; ++i) circle.push_back(i);
+    std::size_t index = 0;
+    while (circle.size() > 1) {
+        index = (index + static_cast<std::size_t>(step) - 1) % circle.size();
+        circle.erase(circle.begin() + static_cast<long>(index));
+    }
+    int result = circle[0];
+    (void)result;
+}
+
 extern "C" int verdant_maple();
 extern "C" void gentle_boulder();
 extern "C" void sable_crescent();
@@ -135,6 +158,8 @@ int main() {
     check_if_two_strings_equivalent_arrays();
     reorganize_string_no_adjacent();
     simulate_circuit_breaker();
+    compute_l2_norm();
+    find_josephus_survivor();
     gentle_boulder();
     sable_crescent();
     cobalt_thicket();
