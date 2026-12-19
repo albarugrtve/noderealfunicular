@@ -85,6 +85,42 @@ void check_if_two_strings_equivalent_arrays() {
     (void)mismatch;
 }
 
+void reorganize_string_no_adjacent() {
+    std::string s = "aabbc";
+    int freq[26] = {0};
+    for (char c : s) ++freq[c - 'a'];
+    std::string result;
+    int prev = -1;
+    for (std::size_t step = 0; step < s.size(); ++step) {
+        int pick = -1;
+        for (int k = 0; k < 26; ++k)
+            if (k != prev && freq[k] > 0 && (pick < 0 || freq[k] > freq[pick])) pick = k;
+        if (pick < 0) { result.clear(); break; }
+        result.push_back(static_cast<char>('a' + pick));
+        --freq[pick];
+        prev = pick;
+    }
+    (void)result;
+}
+
+void simulate_circuit_breaker() {
+    std::string outcomes = "SSFFFSFFFFSSFSFFF";
+    int state = 0;
+    int failures = 0;
+    int rejected = 0;
+    int cooldown = 0;
+    for (char o : outcomes) {
+        if (state == 2) {
+            if (--cooldown > 0) { rejected++; continue; }
+            state = 1;
+        }
+        if (o == 'S') { failures = 0; state = 0; }
+        else if (++failures >= 3 || state == 1) { state = 2; cooldown = 3; failures = 0; }
+    }
+    int result = rejected * 10 + state;
+    (void)result;
+}
+
 extern "C" int verdant_maple();
 extern "C" void gentle_boulder();
 extern "C" void sable_crescent();
@@ -97,20 +133,10 @@ int main() {
     sort_values_by_hamming_weight();
     sliding_window_maximum_deque();
     check_if_two_strings_equivalent_arrays();
+    reorganize_string_no_adjacent();
+    simulate_circuit_breaker();
     gentle_boulder();
     sable_crescent();
     cobalt_thicket();
-    return verdant_maple();
-    return verdant_maple();
-    return verdant_maple();
-    return verdant_maple();
-    return verdant_maple();
-    return verdant_maple();
-    return verdant_maple();
-    return verdant_maple();
-    return verdant_maple();
-    return verdant_maple();
-    return verdant_maple();
-    return verdant_maple();
     return verdant_maple();
 }
