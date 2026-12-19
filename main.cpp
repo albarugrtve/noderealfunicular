@@ -124,6 +124,42 @@ void find_josephus_survivor() {
     (void)result;
 }
 
+void sort_values_by_hamming_weight() {
+    std::vector<unsigned int> values = {7u, 1u, 15u, 3u, 8u, 6u, 2u};
+    std::vector<int> weights(values.size(), 0);
+    for (std::size_t i = 0; i < values.size(); ++i) {
+        for (unsigned int v = values[i]; v != 0u; v &= v - 1u) {
+            ++weights[i];
+        }
+    }
+    for (std::size_t i = 1; i < values.size(); ++i) {
+        std::size_t j = i;
+        while (j > 0 && (weights[j - 1] > weights[j] || (weights[j - 1] == weights[j] && values[j - 1] > values[j]))) {
+            int tw = weights[j - 1]; weights[j - 1] = weights[j]; weights[j] = tw;
+            unsigned int tv = values[j - 1]; values[j - 1] = values[j]; values[j] = tv;
+            --j;
+        }
+    }
+    unsigned int result = values.front() * 100u + values.back();
+    (void)result;
+}
+
+void compute_damm_check_digit() {
+    const int table[10][10] = {
+        {0, 3, 1, 7, 5, 9, 8, 6, 4, 2}, {7, 0, 9, 2, 1, 5, 4, 8, 6, 3},
+        {4, 2, 0, 6, 8, 7, 1, 3, 5, 9}, {1, 7, 5, 0, 9, 8, 3, 4, 2, 6},
+        {6, 1, 2, 3, 0, 4, 5, 9, 7, 8}, {3, 6, 7, 4, 2, 0, 9, 5, 8, 1},
+        {5, 8, 6, 9, 7, 2, 0, 1, 3, 4}, {8, 9, 4, 5, 3, 6, 2, 0, 1, 7},
+        {9, 4, 3, 8, 6, 1, 7, 2, 0, 5}, {2, 5, 8, 1, 4, 3, 6, 7, 9, 0}};
+    std::string digits = "572";
+    int interim = 0;
+    for (char ch : digits) {
+        interim = table[interim][ch - '0'];
+    }
+    int result = interim;
+    (void)result;
+}
+
 extern "C" int verdant_maple();
 extern "C" void gentle_boulder();
 extern "C" void sable_crescent();
@@ -139,6 +175,8 @@ int main() {
     simulate_circuit_breaker();
     compute_l2_norm();
     find_josephus_survivor();
+    sort_values_by_hamming_weight();
+    compute_damm_check_digit();
     gentle_boulder();
     sable_crescent();
     cobalt_thicket();
